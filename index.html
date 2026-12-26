@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#60508E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="لاباركوه فرنش" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="لاباركوه فرنش — تعلّم أهم 600 كلمة فرنسية عبر 5 ألعاب بصرية تفاعلية مع كتابة الكلمة العربية داخل المربعات عند غياب صورة مطابقة." />
+  <title>لاباركوه فرنش | Labarakouh Français</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2360508E' stroke='%23F4C95D' stroke-width='4'/%3E%3Ctext x='32' y='29' text-anchor='middle' direction='rtl' font-size='10' font-weight='900' fill='%23F6F3DC' font-family='Cairo,Arial,sans-serif'%3Eلاباركوه%3C/text%3E%3Ctext x='32' y='43' text-anchor='middle' direction='rtl' font-size='11' font-weight='900' fill='%23F6F3DC' font-family='Cairo,Arial,sans-serif'%3Eفرنش%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2360508E'/%3E%3Ccircle cx='90' cy='90' r='70' fill='%23211B33' stroke='%23F4C95D' stroke-width='8'/%3E%3Ctext x='90' y='82' text-anchor='middle' direction='rtl' font-size='25' font-weight='900' fill='%23F6F3DC' font-family='Cairo,Arial,sans-serif'%3Eلاباركوه%3C/text%3E%3Ctext x='90' y='115' text-anchor='middle' direction='rtl' font-size='27' font-weight='900' fill='%23F6F3DC' font-family='Cairo,Arial,sans-serif'%3Eفرنش%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-home: #60508E;
+      --ink: #211B33;
+      --ink-soft: #352D50;
+      --cream: #F6F3DC;
+      --gold: #F4C95D;
+      --ok: #2EB872;
+      --err: #E04F5F;
+
+      --q0: #C8D433;
+      --q1: #8BA7E8;
+      --q2: #5E508C;
+      --q3: #CFC7EE;
+
+      --font-ar: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-fr: "Nunito", "Fredoka", "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; font-family: var(--font-ar);
+      background: var(--bg-home); color: var(--ink);
+      user-select: none;
+    }
+
+    button { touch-action: manipulation; font-family: inherit; }
+
+    .screen { position: fixed; inset: 0; display: none; flex-direction: column; }
+    .screen.active { display: flex; }
+    .hidden { display: none !important; }
+
+    /* ================= شاشة البداية ================= */
+    .home-screen {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.08), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(244,201,93,0.10), transparent 45%),
+        var(--bg-home);
+      align-items: center; justify-content: center;
+      padding: 20px; overflow-y: auto;
+    }
+    .home-inner {
+      width: 100%; max-width: 780px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .logo-wrap {
+      width: 132px; height: 132px; display: flex;
+      align-items: center; justify-content: center;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.35));
+      animation: floaty 4s ease-in-out infinite;
+    }
+    .brand-logo { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .logo-fallback {
+      display: flex; flex-direction: column; width: 126px; height: 126px; border-radius: 50%;
+      background: linear-gradient(90deg, #0055A4 33%, #FFFFFF 33% 66%, #EF4135 66%);
+      border: 6px solid #D9B45A; color: #fff;
+      align-items: center; justify-content: center; text-align: center;
+      font-family: var(--font-ar); font-size: 1.25rem; font-weight: 900; line-height: 1.2;
+      padding: 6px;
+      text-shadow: -1.5px -1.5px 0 var(--ink), 1.5px -1.5px 0 var(--ink), -1.5px 1.5px 0 var(--ink), 1.5px 1.5px 0 var(--ink), 0 3px 0 var(--ink);
+    }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    .brand-title {
+      margin: 4px 0 0; font-size: clamp(2.1rem, 6vw, 3.8rem); font-weight: 900;
+      color: var(--cream); line-height: 1.15;
+      text-shadow: -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 3px 3px 0 var(--ink), 0 7px 0 var(--ink);
+    }
+    .brand-subtitle {
+      margin: -4px 0 0; font-family: var(--font-fr);
+      font-size: clamp(1rem, 2.6vw, 1.35rem); font-weight: 800;
+      color: var(--gold); letter-spacing: 0.08em; text-shadow: 0 2px 0 var(--ink);
+    }
+    .home-meta { margin: 2px 0 8px; color: #fff; font-weight: 700; font-size: clamp(0.9rem, 2.4vw, 1.05rem); opacity: 0.95; }
+
+    .home-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 680px; }
+    .pill-btn {
+      border: none; background: var(--ink); color: #fff;
+      font-weight: 700; font-size: 0.92rem; padding: 9px 18px;
+      border-radius: 999px; cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .pill-btn:hover { transform: translateY(-2px); background: #2D2545; }
+    .pill-btn:active { transform: translateY(1px); }
+    .pill-btn[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+    .pill-btn.danger { background: var(--err); color: #fff; }
+
+    .play-btn {
+      margin-top: 10px; border: 3px solid var(--gold); background: var(--ink);
+      color: var(--cream); font-weight: 900; font-size: clamp(1.3rem, 3.5vw, 1.85rem);
+      padding: 14px 52px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.32);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .play-btn:hover { transform: translateY(-3px) scale(1.03); background: #2C2444; }
+    .play-btn:active { transform: translateY(2px) scale(0.98); }
+    .home-hint { margin: 8px 0 0; font-size: 0.84rem; color: rgba(255,255,255,0.85); }
+
+    /* ================= شاشة اللعب ================= */
+    .game-screen { position: fixed; inset: 0; overflow: hidden; }
+    .quad-board {
+      position: absolute; inset: 0;
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    }
+    .quad {
+      border: none; margin: 0; padding: 66px 18px 60px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; cursor: pointer; overflow: hidden;
+      transition: filter 0.18s ease, transform 0.16s ease, opacity 0.2s ease;
+    }
+    .quad.q0 { background: var(--q0); }
+    .quad.q1 { background: var(--q1); }
+    .quad.q2 { background: var(--q2); }
+    .quad.q3 { background: var(--q3); }
+    .quad:hover { filter: brightness(1.06); }
+    .quad:active { filter: brightness(0.95); }
+    .quad:focus-visible { outline: 4px solid #fff; outline-offset: -8px; z-index: 3; }
+
+    .quad .visual-wrap {
+      width: min(44vw, 210px); height: min(26vh, 195px);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s ease;
+    }
+    .quad:hover .visual-wrap { transform: scale(1.06); }
+
+    .emoji-sticker {
+      font-size: clamp(3.6rem, 12vw, 7.2rem); line-height: 1;
+      filter: drop-shadow(0 6px 0 rgba(33,27,51,0.22));
+    }
+    .svg-art {
+      width: 100%; height: 100%; max-width: 205px; max-height: 180px;
+      filter: drop-shadow(0 6px 0 rgba(33,27,51,0.18));
+    }
+
+    .quad-word-fr {
+      font-family: var(--font-fr); font-size: clamp(1.45rem, 4.4vw, 2.75rem);
+      font-weight: 900; color: #fff; line-height: 1.18; text-align: center;
+      overflow-wrap: break-word; max-width: 92%;
+      text-shadow: -2px -2px 0 var(--ink), 2px -2px 0 var(--ink), -2px 2px 0 var(--ink), 2px 2px 0 var(--ink), 0 5px 0 var(--ink);
+    }
+    .quad-word-fr.long {
+      font-size: clamp(1.08rem, 3.2vw, 1.95rem);
+      line-height: 1.2;
+    }
+    .quad-word-ar {
+      margin-top: 8px; background: rgba(33,27,51,0.9); color: var(--cream);
+      padding: 4px 14px; border-radius: 999px;
+      font-size: clamp(0.86rem, 2.2vw, 1.1rem); font-weight: 800;
+    }
+    .quad-fallback-ar {
+      display: inline-block; max-width: 92%; text-align: center;
+      font-family: var(--font-ar); font-size: clamp(1.25rem, 4.2vw, 2.35rem);
+      font-weight: 900; line-height: 1.3; color: #fff;
+      background: rgba(33,27,51,0.88); border: 3px solid var(--cream);
+      padding: 10px 20px; border-radius: 20px;
+      box-shadow: 0 6px 0 rgba(33,27,51,0.34);
+      overflow-wrap: break-word;
+    }
+
+    .quad-key {
+      position: absolute; top: 64px; left: 14px;
+      font-family: var(--font-fr); font-size: 0.78rem; font-weight: 800;
+      color: rgba(33,27,51,0.7); background: rgba(255,255,255,0.58);
+      border-radius: 8px; padding: 2px 7px; pointer-events: none;
+    }
+    .quad.q2 .quad-key, .quad.q3 .quad-key { top: auto; bottom: 58px; }
+    .quad.q1 .quad-key, .quad.q3 .quad-key { left: auto; right: 14px; }
+
+    .quad.wrong { animation: shake 0.36s ease; opacity: 0.42; filter: grayscale(0.75); pointer-events: none; }
+    .quad.correct { animation: popOk 0.42s ease; box-shadow: inset 0 0 0 10px var(--ok); z-index: 2; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-10px); } 45% { transform: translateX(10px); } 70% { transform: translateX(-6px); } }
+    @keyframes popOk { 0% { transform: scale(1); } 40% { transform: scale(1.04); } 100% { transform: scale(1); } }
+
+    /* ================= الشريط العلوي والسفلي ================= */
+    .game-top {
+      position: fixed; top: 0; inset-inline: 0; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; pointer-events: none; z-index: 15;
+    }
+    .game-top > * { pointer-events: auto; }
+    .top-right-group, .bottom-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .icon-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 3px solid var(--ink); background: #fff; color: var(--ink);
+      font-size: 1.2rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 0 rgba(33,27,51,0.28);
+    }
+    .hud-chip {
+      border: 2.5px solid var(--ink); background: rgba(255,255,255,0.92);
+      color: var(--ink); font-weight: 800; font-size: 0.86rem;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 3px 0 rgba(33,27,51,0.22);
+      transition: transform 0.12s ease;
+    }
+    .hud-chip:hover { transform: translateY(-1px); }
+    .subtle-chip { background: rgba(255,255,255,0.82); }
+    .mode-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-fr); font-size: 0.8rem;
+    }
+    .trans-toggle[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+
+    .score-box {
+      text-align: left; background: rgba(255,255,255,0.42);
+      backdrop-filter: blur(4px); padding: 4px 11px; border-radius: 14px;
+      border: 2px solid rgba(33,27,51,0.28); flex-shrink: 0;
+    }
+    .score-main { font-family: var(--font-fr); font-size: clamp(1.6rem, 3.8vw, 2.5rem); font-weight: 900; color: var(--ink); line-height: 1; }
+    .score-sub { display: flex; align-items: center; gap: 5px; justify-content: flex-end; font-family: var(--font-fr); font-weight: 800; font-size: 0.86rem; color: var(--ink); }
+    .streak-star { color: #B86B00; }
+    .mastered-mini { background: rgba(33,27,51,0.86); color: #fff; padding: 1px 6px; border-radius: 999px; font-size: 0.72rem; }
+
+    .game-bottom {
+      position: fixed; bottom: 0; inset-inline: 0; padding: 9px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 15;
+    }
+    .game-bottom > * { pointer-events: auto; }
+    .save-badge {
+      font-size: 0.76rem; font-weight: 800; color: var(--ink);
+      background: rgba(255,255,255,0.72); padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* ================= الكلمة المركزية والترجمة ================= */
+    .center-stage {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 12; display: flex; flex-direction: column; align-items: center;
+      gap: 6px; pointer-events: none; max-width: 92vw;
+    }
+    .center-stage > * { pointer-events: auto; }
+    .center-trigger {
+      border: none; background: transparent; cursor: pointer; padding: 6px 14px;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.14s ease;
+    }
+    .center-trigger:hover { transform: scale(1.06); }
+    .center-trigger:active { transform: scale(0.95); }
+
+    .center-word {
+      font-family: var(--font-fr); font-size: clamp(2.1rem, 7.2vw, 4.5rem);
+      font-weight: 900; color: #fff; line-height: 1.18; text-align: center;
+      max-width: 88vw; overflow-wrap: break-word;
+      text-shadow: -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 3px 3px 0 var(--ink), 0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink), 0 7px 0 var(--ink);
+    }
+    .center-word.long { font-size: clamp(1.48rem, 5vw, 3.1rem); line-height: 1.2; }
+    .center-pic-badge {
+      width: clamp(112px, 26vw, 174px); height: clamp(112px, 26vw, 174px);
+      border-radius: 28px; background: #fff; border: 5px solid var(--ink);
+      box-shadow: 0 10px 0 rgba(33,27,51,0.32);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+    }
+    .center-ar-badge {
+      min-width: clamp(148px, 38vw, 240px); max-width: 82vw;
+      padding: 14px 24px; border-radius: 24px;
+      background: var(--cream); color: var(--ink);
+      border: 5px solid var(--ink); box-shadow: 0 9px 0 rgba(33,27,51,0.35);
+      font-family: var(--font-ar); font-size: clamp(1.45rem, 4.6vw, 2.4rem);
+      font-weight: 900; line-height: 1.25; text-align: center;
+    }
+    .center-audio-btn {
+      width: clamp(88px, 20vw, 126px); height: clamp(88px, 20vw, 126px);
+      border-radius: 50%; background: var(--gold); border: 5px solid var(--ink);
+      box-shadow: 0 8px 0 var(--ink); font-size: clamp(2.4rem, 6.5vw, 3.8rem);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .center-translation {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-wrap: wrap; gap: 6px;
+      background: var(--ink); color: var(--cream);
+      border: 2.5px solid var(--gold); border-radius: 999px;
+      padding: 5px 16px; font-size: clamp(0.95rem, 2.8vw, 1.3rem); font-weight: 800;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.28); animation: fadeUp 0.2s ease;
+    }
+    .art-tag {
+      background: rgba(244,201,93,0.18); color: var(--gold);
+      border: 1px solid rgba(244,201,93,0.55); border-radius: 999px;
+      padding: 1px 8px; font-size: 0.78em; font-weight: 800;
+      line-height: 1.3;
+    }
+    .center-subhint {
+      background: rgba(33,27,51,0.82); color: var(--gold);
+      border-radius: 999px; padding: 3px 13px;
+      font-size: 0.78rem; font-weight: 800;
+    }
+    .peek-btn {
+      border: 2px solid var(--ink); background: rgba(255,255,255,0.94); color: var(--ink);
+      font-weight: 800; font-size: 0.78rem; padding: 3px 12px;
+      border-radius: 999px; cursor: pointer; box-shadow: 0 2px 0 rgba(33,27,51,0.22);
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= نمط التهجئة ================= */
+    .spell-board {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #60508E 0%, #463A6D 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 16px; padding: 72px 16px 76px; overflow-y: auto;
+    }
+    .spell-visual-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .spell-visual {
+      position
